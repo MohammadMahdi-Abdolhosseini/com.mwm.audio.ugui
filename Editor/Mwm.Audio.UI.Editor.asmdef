@@ -1,0 +1,10 @@
+{
+  "name": "Mwm.Audio.UI.Editor",
+  "rootNamespace": "Mwm.Audio.UI.Editor",
+  "references": [
+    "Mwm.Audio.UI",
+    "UnityEngine.UI"
+  ],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

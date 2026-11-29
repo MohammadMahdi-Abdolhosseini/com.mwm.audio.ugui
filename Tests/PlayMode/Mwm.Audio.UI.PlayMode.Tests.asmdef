@@ -1,0 +1,11 @@
+{
+  "name": "Mwm.Audio.UI.PlayMode.Tests",
+  "rootNamespace": "Mwm.Audio.UI.Tests",
+  "references": [
+    "Mwm.Audio",
+    "Mwm.Audio.UI",
+    "UnityEngine.UI"
+  ],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}

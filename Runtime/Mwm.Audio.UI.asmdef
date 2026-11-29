@@ -1,0 +1,9 @@
+{
+  "name": "Mwm.Audio.UI",
+  "rootNamespace": "Mwm.Audio.UI",
+  "references": [
+    "Mwm.Audio",
+    "UnityEngine.UI"
+  ],
+  "autoReferenced": true
+}
