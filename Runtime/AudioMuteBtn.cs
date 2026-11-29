@@ -1,11 +1,10 @@
 using System.Collections.Generic;
 using System;
-using Mwm.Audio;
 using UnityEngine;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(Button))]
-public sealed class AudioMuteBtn : MonoBehaviour
+public class AudioMuteBtn : MonoBehaviour
 {
     [SerializeField] private Button muteBtn;
     [SerializeField] private AudioObject.AudioType audioType;
@@ -28,8 +27,7 @@ public sealed class AudioMuteBtn : MonoBehaviour
         if (muteBtn)
             muteBtn.onClick.AddListener(OnClick);
 
-        SyncFromService();
-        UpdateVisual();
+        SyncInitialStateAsync();
     }
 
     private void OnDisable()
@@ -40,26 +38,39 @@ public sealed class AudioMuteBtn : MonoBehaviour
 
     private void OnClick()
     {
-        AudioService service = ResolveService();
-        if (service == null)
+        AudioManager manager = ResolveManager();
+        if (!manager)
             return;
 
-        isMuted = !service.IsMuted(audioType);
-        service.SetMute(audioType, isMuted);
+        isMuted = !manager.Service.IsMuted(audioType);
+        if (audioType == AudioObject.AudioType.Music)
+            manager.SetMusicMute(isMuted);
+        else
+            manager.SetSFXMute(isMuted);
+
         if (doMasterMute)
-            service.SetMasterMute(isMuted);
+            manager.SetMasterMute(isMuted);
 
         UpdateVisual();
     }
 
-    private void SyncFromService()
+    private async void SyncInitialStateAsync()
     {
-        AudioService service = ResolveService();
-        if (service != null)
-            isMuted = service.IsMuted(audioType);
+        await Awaitable.NextFrameAsync();
+        if (!this || !isActiveAndEnabled)
+            return;
+
+        AudioManager manager = ResolveManager();
+        if (!manager)
+            return;
+
+        isMuted = manager.Service.IsMuted(audioType);
+        if (doMasterMute)
+            manager.SetMasterMute(isMuted);
+        UpdateVisual();
     }
 
-    private AudioService ResolveService()
+    private AudioManager ResolveManager()
     {
         AudioManager manager = audioManager;
         if (!manager)
@@ -76,7 +87,7 @@ public sealed class AudioMuteBtn : MonoBehaviour
         }
 
         if (manager && manager.Service != null)
-            return manager.Service;
+            return manager;
 
         Debug.LogError("AudioMuteBtn requires an active AudioManager with an initialized AudioService.", this);
         return null;

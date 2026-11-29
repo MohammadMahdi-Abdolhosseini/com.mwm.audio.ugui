@@ -58,6 +58,7 @@ namespace Mwm.Audio.UI.Tests
             Button button = _buttonObject.AddComponent<Button>();
             AudioMuteBtn control = _buttonObject.AddComponent<AudioMuteBtn>();
             SetField(control, "audioManager", manager);
+            SetField(control, "audioType", AudioObject.AudioType.SFX);
             SetField(control, "muteBtn", button);
             SetField(control, "mutedObjs", new System.Collections.Generic.List<GameObject> { _mutedVisual });
             SetField(control, "unmutedObjs", new System.Collections.Generic.List<GameObject> { _unmutedVisual });
@@ -65,17 +66,40 @@ namespace Mwm.Audio.UI.Tests
             button.onClick.Invoke();
 
             Assert.That(manager.Service.IsMuted(AudioObject.AudioType.SFX), Is.True);
+            Assert.That(manager.isSFXMuted, Is.True);
             Assert.That(_mutedVisual.activeSelf, Is.True);
             Assert.That(_unmutedVisual.activeSelf, Is.False);
         }
 
         [Test]
-        public void MuteButton_MissingManagerReportsConfigurationError()
+        public async System.Threading.Tasks.Task MuteButton_InitialMuteStateAlsoSynchronizesServiceMasterMute()
+        {
+            AudioManager manager = CreateManager();
+            manager.SetSFXMute(true);
+            manager.SetMasterMute(false);
+            _buttonObject = new GameObject("Master mute channel button");
+            _buttonObject.SetActive(false);
+            Button button = _buttonObject.AddComponent<Button>();
+            AudioMuteBtn control = _buttonObject.AddComponent<AudioMuteBtn>();
+            SetField(control, "audioManager", manager);
+            SetField(control, "audioType", AudioObject.AudioType.SFX);
+            SetField(control, "muteBtn", button);
+            SetField(control, "doMasterMute", true);
+
+            _buttonObject.SetActive(true);
+            await Awaitable.NextFrameAsync();
+
+            Assert.That(manager.Service.IsMasterMuted, Is.True);
+        }
+
+        [Test]
+        public async System.Threading.Tasks.Task MuteButton_MissingManagerReportsConfigurationError()
         {
             LogAssert.Expect(LogType.Error, "AudioMuteBtn requires an assigned active AudioManager.");
             _buttonObject = new GameObject("Unconfigured mute button");
             _buttonObject.AddComponent<Button>();
             _buttonObject.AddComponent<AudioMuteBtn>();
+            await Awaitable.NextFrameAsync();
         }
 
         [Test]

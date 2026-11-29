@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(Button))]
-public sealed class PlayAudioOnClick : MonoBehaviour
+public class PlayAudioOnClick : MonoBehaviour
 {
     [SerializeField] private AudioClip clip;
     [SerializeField] private Vector2 pitchRange = Vector2.one;
