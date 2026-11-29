@@ -1,6 +1,6 @@
 # MWM Audio uGUI
 
-Optional Unity UI controls for [MWM Audio](../com.mwm.audio/README.md), targeting Unity 6000.0 and newer. This package contains a channel mute button with optional service master mute and a button that plays a clip with randomized pitch. It uses standard `Button.onClick` events and has no DOTween or coroutine dependency.
+Optional Unity UI controls for [MWM Audio](https://github.com/MohammadMahdi-Abdolhosseini/com.mwm.audio/tree/v0.1.0), targeting Unity 6000.0 and newer. This package contains a channel mute button with optional service master mute and a button that plays a clip with randomized pitch. It uses standard `Button.onClick` events and has no DOTween or coroutine dependency.
 
 ## Install
 
