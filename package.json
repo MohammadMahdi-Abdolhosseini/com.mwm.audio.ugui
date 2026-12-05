@@ -1,6 +1,6 @@
 {
   "name": "com.mwm.audio.ugui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "displayName": "MWM Audio uGUI",
   "description": "Optional uGUI controls for the MWM Audio package.",
   "unity": "6000.0",

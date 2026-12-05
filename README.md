@@ -26,3 +26,9 @@ The package preserves the legacy MonoScript GUIDs and serialized field names for
 ## Verification
 
 The package targets Unity 6000.0 and declares only the core audio package and uGUI. Tests are included, but Unity Edit/Play Mode tests could not be executed in the extraction environment because no Unity Editor is installed.
+
+## Adoption guide
+
+Bind mute controls to the configured Audio Manager and check the initial visual state after reopening a menu. The legacy `fadeDuration` field is retained for serialization.
+
+See the [package skill](.agents/skills/mwm-audio-ugui/SKILL.md) for implementation, migration, and verification guidance.
